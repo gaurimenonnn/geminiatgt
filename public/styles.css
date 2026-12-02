@@ -130,9 +130,8 @@ a:hover .arrow { transform: translateX(3px); }
 /* ---------- Hero ---------- */
 .hero {
   position: relative; overflow: hidden;
-  min-height: calc(100vh - 64px); min-height: calc(100svh - 64px);
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-  padding: 64px 16px 150px; text-align: center; isolation: isolate; /* top-anchored so the nav→carousel gap stays fixed */
+  padding: 64px 16px 24px; text-align: center; isolation: isolate; /* top-anchored so the nav→carousel gap stays fixed */
 }
 @keyframes spin { to { rotate: 360deg; } }
 
@@ -171,13 +170,14 @@ a:hover .arrow { transform: translateX(3px); }
 .eyebrow:hover { background: #d2e3fc; box-shadow: var(--lift); }
 .hero h1 { font-size: clamp(40px, 6.2vw, 72px); font-weight: 400; letter-spacing: -.025em; }
 .lede { font-size: clamp(18px, 2.2vw, 21px); color: var(--body); max-width: 600px; margin: 24px auto 0; }
-.hero-copy .lede { margin: 20px 0 0; max-width: 520px; }
-.hero-copy .hero-cta { justify-content: flex-start; margin-top: 32px; }
+.hero-copy .lede { margin: 16px 0 0; max-width: 520px; }
+.hero-copy .hero-cta { justify-content: flex-start; margin-top: 24px; }
 .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 36px; }
 
+/* Sits in the normal flow under the hero so its gap to the buttons is fixed, not screen-height dependent */
 .prompt-bar {
-  position: absolute; bottom: 44px; left: 50%; translate: -50% 0;
-  width: min(560px, calc(100% - 32px));
+  position: relative; margin-top: 48px;
+  width: min(560px, 100%);
   display: flex; align-items: center; gap: 12px;
   padding: 16px 22px; border-radius: 999px;
   background: var(--surface); border: 1px solid var(--outline);
