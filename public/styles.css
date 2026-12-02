@@ -131,20 +131,26 @@ a:hover .arrow { transform: translateX(3px); }
 .hero {
   position: relative; overflow: hidden;
   min-height: calc(100vh - 64px); min-height: calc(100svh - 64px);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 80px 16px 120px; text-align: center; isolation: isolate;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  padding: 64px 16px 150px; text-align: center; isolation: isolate; /* top-anchored so the nav→carousel gap stays fixed */
 }
 @keyframes spin { to { rotate: 360deg; } }
 
-.product-carousel { width: min(980px, 100%); margin-bottom: 56px; }
+.product-carousel { width: min(980px, 100%); margin-bottom: 48px; }
 .pc-viewport {
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 .pc-track { display: flex; gap: 76px; width: max-content; padding: 4px 38px; will-change: transform; }
-.pc-track img { width: 40px; height: 40px; flex: none; transition: transform .3s var(--ease-spring); }
-.pc-track img:hover { transform: scale(1.2) translateY(-2px); }
+/* Laptop+ : the row bends into a gentle arch (see app.js), so give it room underneath */
+@media (min-width: 1024px) {
+  .pc-track { padding-bottom: 30px; }
+  .product-carousel { margin-bottom: 28px; }
+}
+/* translate/rotate are set per frame for the arch, so hover uses the separate `scale` property */
+.pc-track img { width: 40px; height: 40px; flex: none; transition: scale .3s var(--ease-spring); }
+.pc-track img:hover { scale: 1.2; }
 @keyframes scroll { to { transform: translateX(-50%); } }
 
 /* GIF on the left, left-aligned headline on the right */
@@ -163,7 +169,7 @@ a:hover .arrow { transform: translateX(3px); }
   transition: background .2s, box-shadow .2s;
 }
 .eyebrow:hover { background: #d2e3fc; box-shadow: var(--lift); }
-.hero h1 { font-size: clamp(44px, 7.5vw, 88px); font-weight: 400; letter-spacing: -.025em; }
+.hero h1 { font-size: clamp(40px, 6.2vw, 72px); font-weight: 400; letter-spacing: -.025em; }
 .lede { font-size: clamp(18px, 2.2vw, 21px); color: var(--body); max-width: 600px; margin: 24px auto 0; }
 .hero-copy .lede { margin: 20px 0 0; max-width: 520px; }
 .hero-copy .hero-cta { justify-content: flex-start; margin-top: 32px; }
@@ -586,9 +592,10 @@ html.intro-on { --enter: 2s; }
   .btn-primary:hover, .offer:hover .offer-btn { background: var(--g-blue); }
   .btn-ghost:hover, .chat-suggest button:hover { background: var(--surface); }
   .chip:not([aria-selected="true"]):hover { background: var(--surface); }
-  .chip:hover img, .pc-track img:hover, .brand:hover .brand-logo, .gigi-action:hover img, .gigi-action:hover svg,
+  .chip:hover img, .brand:hover .brand-logo, .gigi-action:hover img, .gigi-action:hover svg,
   .gigi-fab:not([aria-expanded="true"]):hover img, .offer:hover .offer-spark { transform: none; }
   .pillar.in:hover { transform: none; }
+  .pc-track img:hover { scale: 1; }
   .gigi-action::after { display: none; }
   .btn:active, .chip:active, .gigi-action:active, .chat-suggest button:active { transform: scale(.96); }
 }

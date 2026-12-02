@@ -61,10 +61,13 @@ $('#pc-track').innerHTML = icons(false) + icons(true); // doubled for a seamless
 // Driven from JS rather than a CSS animation so it keeps moving on phones
 // (iOS Reduce Motion / Low Power Mode can freeze CSS animations); reduced-motion users get a gentler pace.
 const pcTrack = $('#pc-track');
-let loopWidth = 0;
+const pcImgs = [...pcTrack.querySelectorAll('img')];
+const pcViewport = $('.pc-viewport');
+let loopWidth = 0, viewW = 0, arcDrop = 0;
 const measure = () => {
-  const imgs = pcTrack.querySelectorAll('img');
-  loopWidth = imgs[products.length].offsetLeft - imgs[0].offsetLeft; // one full set incl. gap
+  loopWidth = pcImgs[products.length].offsetLeft - pcImgs[0].offsetLeft; // one full set incl. gap
+  viewW = pcViewport.clientWidth;
+  arcDrop = innerWidth >= 1024 ? 22 : 0; // laptop+ only: how far the edges dip below the middle (px)
 };
 measure();
 addEventListener('resize', measure);
@@ -75,6 +78,13 @@ const speed = reduceMotion ? 12 : 30; // px per second
   last = now;
   offset = (offset + speed * dt) % (loopWidth || 1);
   pcTrack.style.transform = `translate3d(${-offset}px, 0, 0)`;
+  // Bend the row into a shallow arch: y = drop * u², tilted along the curve's slope.
+  const half = viewW / 2;
+  for (const img of pcImgs) {
+    const u = Math.max(-1.3, Math.min(1.3, (img.offsetLeft + img.offsetWidth / 2 - offset - half) / half));
+    img.style.translate = `0 ${(arcDrop * u * u).toFixed(2)}px`;
+    img.style.rotate = `${(Math.atan((2 * arcDrop * u) / half) * 180 / Math.PI).toFixed(2)}deg`;
+  }
   requestAnimationFrame(tick);
 })(last);
 
