@@ -131,7 +131,7 @@ a:hover .arrow { transform: translateX(3px); }
 .hero {
   position: relative; overflow: hidden;
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-  padding: 64px 16px 24px; text-align: center; isolation: isolate; /* top-anchored so the nav→carousel gap stays fixed */
+  padding: 84px 16px 24px; text-align: center; isolation: isolate; /* top-anchored so the nav→carousel gap stays fixed */
 }
 @keyframes spin { to { rotate: 360deg; } }
 
@@ -579,7 +579,7 @@ html.intro-on { --enter: 2s; }
   .reveal { transform: translateY(20px); filter: none; transition: opacity .6s var(--ease-emph), transform .7s var(--ease-emph); }
   @keyframes chat-in { from { opacity: 0; transform: scale(.94) translateY(16px); } }
   @keyframes chat-out { to { opacity: 0; transform: scale(.96) translateY(12px); } }
-  .hero { padding-top: 56px; }
+  .hero { padding-top: 68px; }
   .gigi-dock { right: 12px; bottom: 12px; }
   .gigi-fab { width: 72px; height: 72px; }
 }
