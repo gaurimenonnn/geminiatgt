@@ -147,7 +147,14 @@ a:hover .arrow { transform: translateX(3px); }
 .pc-track img:hover { transform: scale(1.2) translateY(-2px); }
 @keyframes scroll { to { transform: translateX(-50%); } }
 
-.hero-inner { max-width: 880px; }
+/* GIF on the left, left-aligned headline on the right */
+.hero-inner {
+  display: grid; grid-template-columns: auto minmax(0, max-content); justify-content: center;
+  align-items: center; gap: clamp(24px, 4vw, 56px);
+  width: min(980px, 100%); text-align: left;
+}
+.hero-art { display: block; }
+.hero-art img { display: block; width: clamp(200px, 24vw, 280px); height: auto; }
 .eyebrow {
   display: inline-flex; align-items: center;
   padding: 8px 18px; border-radius: 999px;
@@ -158,6 +165,8 @@ a:hover .arrow { transform: translateX(3px); }
 .eyebrow:hover { background: #d2e3fc; box-shadow: var(--lift); }
 .hero h1 { font-size: clamp(44px, 7.5vw, 88px); font-weight: 400; letter-spacing: -.025em; }
 .lede { font-size: clamp(18px, 2.2vw, 21px); color: var(--body); max-width: 600px; margin: 24px auto 0; }
+.hero-copy .lede { margin: 20px 0 0; max-width: 520px; }
+.hero-copy .hero-cta { justify-content: flex-start; margin-top: 32px; }
 .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 36px; }
 
 .prompt-bar {
@@ -487,10 +496,11 @@ html.intro-on .intro {
 :root { --enter: .1s; }
 html.intro-on { --enter: 2s; }
 .product-carousel { animation: rise-in 1s var(--ease-emph) var(--enter) both; }
-.hero-inner > :not(h1) { animation: rise-in .9s var(--ease-emph) both; }
-.hero-inner > .eyebrow { animation-delay: calc(var(--enter) + .1s); }
-.hero-inner > .lede { animation-delay: calc(var(--enter) + .55s); }
-.hero-inner > .hero-cta { animation-delay: calc(var(--enter) + .7s); }
+.hero-art { animation: art-in 1.1s var(--ease-emph) calc(var(--enter) + .05s) both; }
+@keyframes art-in { from { opacity: 0; transform: translateX(-24px) scale(.94); } }
+.hero-copy > :not(h1) { animation: rise-in .9s var(--ease-emph) both; }
+.hero-copy > .lede { animation-delay: calc(var(--enter) + .55s); }
+.hero-copy > .hero-cta { animation-delay: calc(var(--enter) + .7s); }
 .prompt-bar { animation: rise-in 1s var(--ease-emph) calc(var(--enter) + .85s) both; }
 .hero h1 .w { display: inline-block; animation: word-in 1s var(--ease-emph) both; animation-delay: calc(var(--enter) + .2s + var(--i) * 80ms); }
 .hero h1 .w.grad-text { animation: word-in 1s var(--ease-emph) calc(var(--enter) + .2s + var(--i) * 80ms) both, sheen 8s linear calc(var(--enter) + 1.3s) infinite; }
@@ -511,6 +521,10 @@ html.intro-on { --enter: 2s; }
   .leads { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
+  /* Hero on phones: Gigi on top, text left-aligned underneath */
+  .hero-inner { grid-template-columns: 1fr; justify-content: stretch; gap: 12px; }
+  .hero-art img { width: 150px; }
+  .hero-copy .hero-cta { margin-top: 28px; }
   .section { padding-top: 88px; }
   .brand-logo { height: 34px; }
   .brand-name { font-size: 14.5px; line-height: 1.15; max-width: 170px; }

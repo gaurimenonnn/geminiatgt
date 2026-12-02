@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
   <!-- Google Analytics (Firebase project geminiatgt) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-211HYNRDHK"></script>
   <script>
@@ -79,14 +79,21 @@
       </div>
 
       <div class="hero-inner">
-        <h1 aria-label="Gemini at Georgia Tech"><span class="w" style="--i:0">Gemini</span> <span class="w" style="--i:1">at</span><br /><span class="w grad-text" style="--i:2">Georgia Tech</span></h1>
-        <p class="lede" data-bind="tagline"></p>
-        <div class="hero-cta">
-          <a href="#events" class="btn btn-primary">See upcoming workshops</a>
-          <button class="btn btn-ghost" data-open-chat>
-            <img class="icon" src="assets/gigi.png" alt="" />
-            Ask Gigi about the club
-          </button>
+        <!-- Gigi at the laptop; reduced-motion visitors get a still frame -->
+        <picture class="hero-art">
+          <source srcset="assets/gigi-coffee-still.png" media="(prefers-reduced-motion: reduce)" />
+          <img src="assets/gigi-coffee.gif" width="240" height="219" alt="Gigi, the club mascot, sipping coffee at a laptop" />
+        </picture>
+        <div class="hero-copy">
+          <h1 aria-label="Gemini at Georgia Tech"><span class="w" style="--i:0">Gemini</span> <span class="w" style="--i:1">at</span><br /><span class="w grad-text" style="--i:2">Georgia Tech</span></h1>
+          <p class="lede" data-bind="tagline"></p>
+          <div class="hero-cta">
+            <a href="#events" class="btn btn-primary">See upcoming workshops</a>
+            <button class="btn btn-ghost" data-open-chat>
+              <img class="icon" src="assets/gigi.png" alt="" />
+              Ask Gigi about the club
+            </button>
+          </div>
         </div>
       </div>
 
